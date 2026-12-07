@@ -19,7 +19,7 @@
     <li><a href="/services-pricing.html">Pricing</a></li>
     <li><a href="#community">Projects</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#contact" class="nav-cta">Work With Us</a></li>
+    <li><a href="/contact.html" class="nav-cta">Work With Us</a></li>
   </ul>
 </nav>
 
@@ -232,10 +232,33 @@
     <h2 class="section-title">Let's talk about what you're building.</h2>
     <p class="section-sub">Tell us about your project. We'll respond within 2 business days.</p>
     <div class="contact-grid">
-      <div class="contact-email">
-        <p>Include your organization, the service you’re interested in, and a brief description of your project.</p>
-        <a class="btn-primary" href="mailto:info@acireinnovationsinc.com?subject=ACIRE%20project%20inquiry">Open email to contact ACIRE</a>
-      </div>
+      <form id="contact-form" class="contact-form" action="https://www.gizops.com/api/contact-leads" method="post" aria-describedby="contact-note contact-status">
+        <p id="contact-note">Tell us what you need. Fields marked * are required.</p>
+        <input type="hidden" name="accountSlug" value="acire-innovations-inc" />
+        <input type="hidden" name="source" value="website" />
+        <div class="contact-fields">
+          <label for="contact-name">Your name *<input id="contact-name" name="contactName" autocomplete="name" maxlength="120" required /></label>
+          <label for="contact-email">Email address *<input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+          <label for="contact-company">Organization<input id="contact-company" name="companyName" autocomplete="organization" maxlength="160" /></label>
+          <label for="contact-phone">Phone number<input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" /></label>
+        </div>
+        <label for="contact-service">How can we help? *<select id="contact-service" name="serviceInterest" required>
+          <option value="">Choose a service</option>
+          <option>Privacy &amp; compliance consulting</option>
+          <option>Business development</option>
+          <option>Website design &amp; development</option>
+          <option>Technology, apps &amp; automation</option>
+          <option>Government contracting support</option>
+          <option>Something else</option>
+        </select></label>
+        <label for="contact-message">Tell us about your project *<textarea id="contact-message" name="message" rows="6" maxlength="5000" required placeholder="What would you like help with? Include your goals and any timing you have in mind."></textarea></label>
+        <div class="contact-trap" aria-hidden="true"><label for="contact-fax">Leave this field empty<input id="contact-fax" name="fax_number" tabindex="-1" autocomplete="off" /></label></div>
+        <label class="contact-consent" for="contact-consent"><input id="contact-consent" type="checkbox" name="consentToContact" required /><span>I agree that ACIRE may contact me about this inquiry. *</span></label>
+        <p class="contact-privacy">We use the information you provide to manage and respond to your inquiry. Please don’t include passwords or sensitive personal information.</p>
+        <button class="btn-primary" type="submit" disabled>Send message</button>
+        <p id="contact-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <noscript><p>This form needs JavaScript. Please <a href="mailto:info@acireinnovationsinc.com">email info@acireinnovationsinc.com</a> instead.</p></noscript>
+      </form>
       <div class="contact-info">
         <h3>How we work together</h3>
         <div class="contact-item">
@@ -285,7 +308,7 @@
   <div>
     <a href="#services">Services</a>
     <a href="#labs">Labs</a>
-    <a href="#contact">Contact</a>
+    <a href="/contact.html">Contact</a>
   </div>
 </footer>
 
@@ -313,5 +336,6 @@
   });
 
 </script>
+<script src="/contact-form.js" defer></script>
 </body>
 </html>
