@@ -471,6 +471,31 @@ section { padding: 5rem 2.5rem; }
   line-height: 1.65;
 }
 
+.lab-list {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+}
+
+.lab-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.55;
+  margin-bottom: 0.35rem;
+}
+
+.lab-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+.lab-list li.soon { color: rgba(255,255,255,0.45); font-style: italic; }
+.lab-list li.soon::before { content: "→"; color: rgba(255,255,255,0.45); }
+
 /* EVERYDAY COMMUNITY */
 .community { background: var(--off-white); }
 .community-grid {
